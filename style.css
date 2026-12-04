@@ -488,3 +488,9 @@ body.panel-closed .ptoggle{background:var(--patina);border-color:var(--patina);c
   .panel{max-height:max(calc(100vh - 92px),600px);overflow-y:auto;overscroll-behavior:contain}
   .viewer{height:max(calc(100vh - 92px),600px)}
 }
+/* a bal listában az épp megnyitott feladat: erős kiemelés, görgetéskor a lista tetejére/aljára tapad */
+.results button[aria-current="true"]{background:#DCEBE7;box-shadow:inset 5px 0 0 var(--patina);padding-left:12px}
+.results button[aria-current="true"] .r-no,.results button[aria-current="true"] .r-cim{color:var(--patina);font-weight:700}
+.results button[aria-current="true"]::after{content:"▶ Most ezt nézed";grid-column:2;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--patina);text-transform:uppercase}
+.results li.fullexam>button[aria-current="true"]::after{content:none}
+@media (min-width:981px){.results li:not(.fullexam):has(>button[aria-current="true"]){position:sticky;top:0;bottom:0;z-index:2;background:#DCEBE7;box-shadow:0 -1px 0 var(--line),0 2px 8px rgba(29,39,51,.12)}}

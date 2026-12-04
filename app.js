@@ -513,6 +513,17 @@
     H.box.querySelector('.vh-time').textContent = `0:00 / ${H.e < 1e8 ? mmss(H.e - H.s) : '–'}`;
     H.box.querySelector('.vh-seek').value = 0;
   }
+  // a bal oldali listában az épp megnyitott feladat kiemelése, és ha kell, odagörgetés (csak a listán belül)
+  function jelolLista(f) {
+    let cel = null;
+    document.querySelectorAll('.results button').forEach((b) => {
+      if (b.dataset.id === f.id) { b.setAttribute('aria-current', 'true'); cel = b; } else b.removeAttribute('aria-current');
+    });
+    const ol = $('#results');
+    if (!cel || !ol || ol.scrollHeight <= ol.clientHeight + 2) return;
+    const r = ol.getBoundingClientRect(), c = cel.getBoundingClientRect();
+    if (c.top < r.top || c.bottom > r.bottom) ol.scrollTop += c.top - r.top - (ol.clientHeight - c.height) / 2;
+  }
   function open(f, keepDoc) {
     st.aktiv = f;
     if (!keepDoc) st.doc = 'fl';
@@ -529,7 +540,7 @@
     $('#vMeta').innerHTML = mp.length ? `<b>${esc(mp[0])}</b>${mp.slice(1).map((p) => ` <i>·</i> ${esc(p)}`).join('')}` : '';
     $('#vCim').title = $('#vCim').textContent; $('#vMeta').title = mp.join(' · ');
     if (NYELV) hangSav(f);
-    document.querySelectorAll('.results button').forEach((b) => b.toggleAttribute('aria-current', b.dataset.id === f.id));
+    jelolLista(f);
     document.body.classList.add('viewing');
     pg.paint();
     writeUrl();
