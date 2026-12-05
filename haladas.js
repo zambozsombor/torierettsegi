@@ -136,7 +136,7 @@
       const dist = (T) => { const c = {}; T.forEach((f) => { c[rate[f._key]] = (c[rate[f._key]] || 0) + 1; }); return `<div class="rv-dist">${[1, 2, 3, 4, 5].map((i) => c[i] ? `<i style="width:${c[i] / T.length * 100}%;background:${colors[i]}"></i>` : '').join('')}</div>`; };
       if (!st.s) {
         if (!R.length) {
-          html += `<div class="gate"><h2>Még nincs értékelt feladatod</h2><p>A feladatbankban minden feladatnál jelöld 1–5-ig, hogy ment (1 = nagyon nehezen, 5 = nagyon jól), és itt témakörönként visszanézheted a nehezebbeket.</p><a class="linkbtn" href="${S.page}${st.sz === 'e' ? '?szint=e' : ''}">Irány a feladatbank →</a></div>`;
+          html += `<div class="gate"><h2>Még nincs értékelt feladatod</h2><p>A feladatbankban minden feladatnál jelöld 1–5-ig, hogy ment (1 = nagyon nehezen, 5 = nagyon jól), és itt témakörönként visszanézheted a nehezebbeket.</p><a class="linkbtn" href="${S.page}${st.sz === 'e' ? '?szint=e' : ''}">Irány a feladatbank</a></div>`;
         } else {
           const rc = (id, nev, T) => { const hard = T.filter((f) => rate[f._key] <= 2).length; return `<a class="hcard" href="${qs({ ...base, nezet: 'vissza', sel: id })}"><span class="hc-t">${esc(nev)}</span><span class="hc-s">${T.length} értékelt · ${hard ? hard + ' nehezen ment' : 'nincs nehéz'}</span>${dist(T)}</a>`; };
           const groups = chips.map((c) => [c, R.filter((f) => f._k.includes(c.kod))]).filter(([, T]) => T.length)

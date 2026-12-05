@@ -332,7 +332,7 @@ body{background:var(--bg)}
 .subjects{gap:20px}
 .subject{border-radius:16px;padding:22px 22px 20px;box-shadow:0 6px 18px rgba(29,39,51,.05)}
 .subject:hover{border-color:var(--patina);box-shadow:0 18px 40px rgba(29,39,51,.10)}
-.s-name::after{content:" →";color:var(--patina)}
+
 .s-n{color:var(--patina);font-weight:700}
 .motif{border-radius:10px}
 /* szűrősávok, lista, nézegető */
@@ -423,7 +423,7 @@ select,input[type=search]{border-radius:8px}
 .results li.fullexam>.fe-open{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;padding:4px 6px;border-radius:8px}
 .results li.fullexam>.fe-open:hover{background:var(--bg)}
 .fe-t{font:700 1.05rem/1.25 var(--head);color:var(--patina)}
-.fe-t::after{content:" →"}
+
 .fe-s{font-size:.86rem;color:var(--muted)}
 .fe-dl{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.88rem;color:var(--muted);padding:0 6px}
 .fe-dl a{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);color:var(--ink);text-decoration:none}
