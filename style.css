@@ -702,9 +702,10 @@ html,body{overflow-x:hidden}
 .progressline.nudge span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .progressline.nudge .nudge-btn{flex:none;padding:5px 12px!important;border-radius:999px!important;font-size:13px!important}
 .progressline:empty{display:none}
-/* idősáv (témakörök): csak nyitott szűrővel, felülről legördülve */
-.band{transition:max-height .35s ease,opacity .3s ease,transform .35s ease,margin .35s ease;max-height:600px;overflow:hidden}
-body.fb-szuro-zart .band{max-height:0!important;opacity:0;transform:translateY(-12px);margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;pointer-events:none}
+/* idősáv (témakörök): nyitott szűrővel előbújik a feladatlap alól, csukáskor alá húzódik */
+.work{position:relative;z-index:2}
+.timeline,.band{position:relative;z-index:1;overflow:hidden;max-height:640px;transition:max-height .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1),opacity .35s ease,margin .5s ease,padding .5s ease}
+body.fb-szuro-zart .timeline,body.fb-szuro-zart .band{max-height:0!important;transform:translateY(90px);opacity:0;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;pointer-events:none}
 .fb-fbox{animation:fbLe .3s ease}
 @keyframes fbLe{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 /* a nézegető és a lista kitölti a képernyőt */
@@ -714,3 +715,10 @@ body.fb-szuro-zart .band{max-height:0!important;opacity:0;transform:translateY(-
   .viewer{top:84px!important;height:max(calc(100vh - var(--fbTop,150px) - 16px),560px)!important}
 }
 @media (max-width:640px){.brand h1{font-size:19px!important}.top{padding:12px 16px 10px!important}.progressline.nudge{max-width:100%}}
+
+/* fejrész-javítások: a cím ne tapadjon a szélhez, a szintváltó maradjon jobbra, a haladás-sáv egy sor */
+@media (min-width:981px){.top{flex-wrap:nowrap!important}}
+@media (max-width:1330px){html body .top{padding-left:24px!important;padding-right:24px!important}}
+.progressline.nudge{flex-wrap:nowrap!important;max-width:460px!important}
+.progressline.nudge span{flex:1 1 auto}
+@media (max-width:1200px){.progressline.nudge span{display:none}.progressline.nudge::before{content:"Kövesd a haladásod!";font-weight:700;white-space:nowrap}}
