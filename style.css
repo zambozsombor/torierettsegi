@@ -802,3 +802,5 @@ body.fb-resizing .pages{pointer-events:none}
   .viewer .vbar .nav:has(.zoom)>button.fe-done::after{content:"Kész";font-size:14px}
   .viewer .vbar .nav:has(.zoom)>button.fe-done:not(.on)::after{content:"Kész?"}
 }
+/* korszak-idősáv: vízszintesen görgethető maradjon (a ki-/becsukó animáció csak függőlegesen vág) */
+.timeline{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
