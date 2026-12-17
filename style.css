@@ -801,7 +801,7 @@ body.fb-resizing .pages{pointer-events:none}
   .viewer .vbar .nav:has(.zoom)>button.fe-done:not(.on)::after{content:"Kész?"}
 }
 /* korszak-idősáv: vízszintesen görgethető maradjon (a ki-/becsukó animáció csak függőlegesen vág) */
-.timeline{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.timeline,.band{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 
 /* szűrő és idősáv: sima, egyszerre futó nyitás-csukás (2026-12-17) */
 .fb-fbox{display:grid;grid-template-rows:1fr;opacity:1}
@@ -814,3 +814,10 @@ html.fb-anim .timeline,html.fb-anim .band{transition:max-height .45s cubic-bezie
 html:not(.fb-ui) .work>.panel>:has(~ .resulthead),html:not(.fb-ui) .timeline,html:not(.fb-ui) .band{display:none}
 /* hosszú feladatlista: a képernyőn kívüli sorokat a böngésző nem rendezi újra minden képkockánál (gördülékeny animáció) */
 .results>li{content-visibility:auto;contain-intrinsic-size:auto 76px}
+
+/* mobil: az idősáv a képernyő széléig ér, a sorcímkék (Egyetemes, Magyar, Átfogó) rés nélkül, takarva ragadnak bal oldalt */
+@media (max-width:980px){
+  html body .timeline{margin-left:0!important;margin-right:0!important;padding-left:0!important;scroll-padding-left:98px}
+  html body .timeline .lane-name,html body .timeline .tl-axis span:first-child{position:sticky;left:0;z-index:3;background:var(--bg)!important;padding-left:16px;box-shadow:8px 0 10px -6px rgba(20,33,31,.12)}
+  html body .band{margin-left:0!important;margin-right:0!important;padding-left:16px!important;padding-right:16px!important;scroll-padding-left:16px}
+}
