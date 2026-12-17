@@ -22,12 +22,14 @@
     var KEY = 'pm_fb_szuro';
     function set(open, mentes) {
       panel.classList.toggle('fb-closed', !open);
+      document.body.classList.toggle('fb-szuro-zart', !open);
+      setTimeout(magassag, 380);
       tog.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (mentes) try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {}
     }
     tog.addEventListener('click', function () { set(panel.classList.contains('fb-closed'), true); });
     var mentett = null; try { mentett = localStorage.getItem(KEY); } catch (e) {}
-    set(mentett !== '0', false);
+    set(mentett === '1', false);
 
     /* összefoglaló a becsukott gombon: aktív szűrők */
     var alap = new WeakMap();
@@ -53,6 +55,24 @@
     if (res) res.addEventListener('click', function (e) {
       if (e.target.closest('button') && !e.target.closest('.pm-check,.pm-rate-chip,.fe-done')) set(false, false);
     });
+
+    /* a lista és a nézegető a képernyő aljáig érjen */
+    var work = $('.work');
+    function magassag() { if (!work) return; var t = work.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty('--fbTop', Math.max(90, Math.min(t, 420)) + 'px'); }
+    magassag(); window.addEventListener('resize', magassag); window.addEventListener('load', function () { setTimeout(magassag, 300); });
+    setTimeout(magassag, 1500);
+
+    /* tantárgyak: felsorolás helyett legördülő lista */
+    var tabs = $('.top .subjtabs');
+    if (tabs && !$('.fb-subj')) {
+      var sel = document.createElement('select'); sel.className = 'fb-subj'; sel.setAttribute('aria-label', 'Tantárgy');
+      tabs.querySelectorAll('a').forEach(function (a) {
+        var o = document.createElement('option'); o.value = a.getAttribute('href'); o.textContent = a.textContent.trim();
+        if (a.getAttribute('aria-current') === 'page') o.selected = true; sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () { location.href = sel.value; });
+      var h1 = $('.top .brand h1'); if (h1) h1.insertAdjacentElement('afterend', sel); else tabs.parentNode.insertBefore(sel, tabs);
+    }
 
     /* --- 2. fül a feladatlap tetején --- */
     var pages = $('#pages'), cim = $('#vCim'), meta = $('#vMeta');
