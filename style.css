@@ -769,3 +769,8 @@ body.fb-resizing .pages{pointer-events:none}
 }
 @container nezo (max-width:760px){.viewer .vbar .nav>button.fe-done{font-size:0!important;width:34px!important;padding:0!important}.viewer .vbar .nav>button.fe-done i{font-size:11px}.viewer .vbar .doc button{padding:6px 8px!important}}
 @container nezo (max-width:600px){.viewer .vbar{flex-wrap:wrap!important;row-gap:6px!important}.viewer .vbar .nav{flex-wrap:wrap!important;justify-content:flex-end}}
+
+/* Késznek jelölöm: rejtve maradjon, amikor nincs nyitott feladat; a körben az értékelés */
+.viewer .vbar .nav>button.fe-done[hidden],.fe-done[hidden]{display:none!important}
+.fe-done i{transition:background .2s,border-color .2s}
+.fe-done.on i{font-weight:700;font-size:11.5px}

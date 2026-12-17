@@ -594,8 +594,7 @@
     const key = (f) => (f._full ? `e:${T}:v:${f._v.id}` : `e:${T}:${f.id}`);
     const rOf = (k) => (k in rate ? rate[k] : null);
     const nav = document.querySelector('.vbar .nav');
-    const rateBox = PM && PM.rateInline ? PM.rateInline(null, (n) => { if (st.aktiv) setRate(st.aktiv, n); }) : null;
-    if (rateBox) { rateBox.classList.add('er-rate'); rateBox.hidden = true; if (nav) nav.insertBefore(rateBox, nav.firstChild); }
+    const rateBox = null; // a „Hogy ment?” külön gomb helyett: Késznek jelölöm + felugró 1–5 skála
     function setRate(f, n) {
       if (!PM) return;
       if (!user) { if (PM.openLogin) PM.openLogin(); return; }
@@ -612,12 +611,20 @@
     function doneBtn(f) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'fe-done'; b.dataset.fkey = key(f);
-      b.onclick = (e) => { e.stopPropagation(); setDone(f, rOf(key(f)) === null); };
+      b.setAttribute('data-rate-anchor', '');
+      b.onclick = (e) => { e.stopPropagation(); pick(b, f); };
       if (!PM) b.hidden = true;
       return b;
     }
     const navDone = PM ? doneBtn({ _full: true, _v: {} }) : null;
-    if (navDone) { navDone.hidden = true; navDone.onclick = () => { if (st.aktiv && st.aktiv._full) setDone(st.aktiv, rOf(key(st.aktiv)) === null); }; if (nav) nav.insertBefore(navDone, nav.firstChild); }
+    if (navDone) { navDone.hidden = true; navDone.onclick = (e) => { e.stopPropagation(); pick(navDone, st.aktiv); }; if (nav) nav.insertBefore(navDone, nav.firstChild); }
+    // Késznek jelölöm: felugró skálán értékeli, hogy ment (0 = jelölés törlése)
+    function pick(anchor, f) {
+      if (!PM || !f) return;
+      if (!user) { if (PM.openLogin) PM.openLogin(); return; }
+      if (!PM.ratePicker) { setDone(f, rOf(key(f)) === null); return; }
+      PM.ratePicker(anchor, rOf(key(f)), (n) => setRate(f, n));
+    }
     function check(f) {
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'pm-rate-chip'; c.dataset.key = key(f); c.setAttribute('data-rate-anchor', '');
@@ -628,12 +635,14 @@
     function paint() {
       if (PM && PM.rateChip) document.querySelectorAll('.pm-rate-chip[data-key]').forEach((c) => PM.rateChip(c, rOf(c.dataset.key)));
       if (rateBox && st.aktiv) { rateBox.hidden = !!st.aktiv._full; if (!st.aktiv._full) rateBox.set(rOf(key(st.aktiv)) || null); }
-      if (navDone) { navDone.hidden = !(st.aktiv && st.aktiv._full); if (!navDone.hidden) navDone.dataset.fkey = key(st.aktiv); }
+      if (navDone) { navDone.hidden = !st.aktiv; if (st.aktiv) navDone.dataset.fkey = key(st.aktiv); }
       document.querySelectorAll('.fe-done[data-fkey]').forEach((b) => {
         const on = rOf(b.dataset.fkey) !== null;
         b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-        b.innerHTML = on ? '<i>✓</i> Feladatsor kész' : '<i></i> Késznek jelölöm';
-        b.title = on ? 'Kattints a jelölés visszavonásához' : 'A teljes feladatsor megjelölése késznek (a Haladásom oldalon is látszik)';
+        const r = rOf(b.dataset.fkey), full = b === navDone ? !!(st.aktiv && st.aktiv._full) : true;
+        const col = r && PM && PM.RATE ? PM.RATE.colors[r] : '';
+        b.innerHTML = on ? `<i${col ? ` style="background:${col};border-color:${col};color:#fff"` : ''}>${r || '✓'}</i> ${full ? 'Feladatsor kész' : 'Kész'}` : '<i></i> Késznek jelölöm';
+        b.title = on ? (r && PM.RATE ? `${PM.RATE.labels[r]} (${r}/5) – kattints a módosításhoz` : 'Kész – kattints az értékeléshez') : 'Jelöld késznek, és értékeld 1–5-ig, hogy ment';
       });
       const line = $('#progressLine');
       if (line) {
