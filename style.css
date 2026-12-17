@@ -674,7 +674,6 @@ html,body{overflow-x:hidden}
 .fb-fs{flex:1;min-width:0;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-chev{transition:transform .2s}
 .panel:not(.fb-closed) .fb-chev{transform:rotate(180deg)}
-.panel.fb-closed .fb-fbox{display:none}
 .fb-fbox{padding-top:4px}
 /* a kiválasztott feladat a listában: csak finom kiemelés, nem tapad és nincs „Most ezt nézed” felirat */
 .results button[aria-current="true"]::after{content:none!important;display:none!important}
@@ -706,7 +705,6 @@ html,body{overflow-x:hidden}
 .work{position:relative;z-index:2}
 .timeline,.band{position:relative;z-index:1;overflow:hidden;max-height:640px;transition:max-height .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1),opacity .35s ease,margin .5s ease,padding .5s ease}
 body.fb-szuro-zart .timeline,body.fb-szuro-zart .band{max-height:0!important;transform:translateY(90px);opacity:0;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;pointer-events:none}
-.fb-fbox{animation:fbLe .3s ease}
 @keyframes fbLe{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 /* a nézegető és a lista kitölti a képernyőt */
 @media (min-width:981px){
@@ -804,3 +802,15 @@ body.fb-resizing .pages{pointer-events:none}
 }
 /* korszak-idősáv: vízszintesen görgethető maradjon (a ki-/becsukó animáció csak függőlegesen vág) */
 .timeline{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+
+/* szűrő és idősáv: sima, egyszerre futó nyitás-csukás (2026-12-17) */
+.fb-fbox{display:grid;grid-template-rows:1fr;opacity:1}
+.fb-fin{min-height:0;overflow:hidden}
+.panel.fb-closed .fb-fbox{grid-template-rows:0fr;opacity:0;padding-top:0;pointer-events:none}
+html.fb-anim .fb-fbox{transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1),opacity .3s ease,padding .45s cubic-bezier(.4,0,.2,1)}
+.timeline,.band{transition:none!important}
+html.fb-anim .timeline,html.fb-anim .band{transition:max-height .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),opacity .3s ease,margin .45s cubic-bezier(.4,0,.2,1),padding .45s cubic-bezier(.4,0,.2,1)!important;will-change:max-height,transform}
+/* betöltéskor (a fb-ui.js lefutásáig) ne villanjon fel a nyitott szűrő és az idősáv */
+html:not(.fb-ui) .work>.panel>:has(~ .resulthead),html:not(.fb-ui) .timeline,html:not(.fb-ui) .band{display:none}
+/* hosszú feladatlista: a képernyőn kívüli sorokat a böngésző nem rendezi újra minden képkockánál (gördülékeny animáció) */
+.results>li{content-visibility:auto;contain-intrinsic-size:auto 76px}

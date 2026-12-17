@@ -11,13 +11,14 @@
 
     /* --- 1. lenyitható szűrő --- */
     var box = document.createElement('div'); box.className = 'fb-fbox'; box.id = 'fbFbox';
+    var boxIn = document.createElement('div'); boxIn.className = 'fb-fin'; box.appendChild(boxIn);
     var tog = document.createElement('button'); tog.type = 'button'; tog.className = 'fb-ftog'; tog.setAttribute('aria-controls', 'fbFbox');
     tog.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fb-ft">Szűrés</span><span class="fb-fs"></span><svg class="fb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     var kids = [], n = panel.firstElementChild;
     while (n && n !== head) { if (!n.classList.contains('ptoggle')) kids.push(n); n = n.nextElementSibling; }
     panel.insertBefore(tog, kids[0] || head);
     panel.insertBefore(box, head);
-    kids.forEach(function (k) { box.appendChild(k); });
+    kids.forEach(function (k) { boxIn.appendChild(k); });
 
     var KEY = 'pm_fb_szuro';
     function set(open, mentes) {
@@ -30,6 +31,8 @@
     tog.addEventListener('click', function () { set(panel.classList.contains('fb-closed'), true); });
     var mentett = null; try { mentett = localStorage.getItem(KEY); } catch (e) {}
     set(mentett === '1', false);
+    document.documentElement.classList.add('fb-ui');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('fb-anim'); }); });
 
     /* összefoglaló a becsukott gombon: aktív szűrők */
     var alap = new WeakMap();
