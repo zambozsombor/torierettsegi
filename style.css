@@ -2,7 +2,7 @@
   --bg:#F6F5EF; --paper:#FFFFFD; --ink:#1D2733; --muted:#5B6672; --line:#DCE0DA; --grid:#E6E9E2; --hover:#EEF1EC; --marker:#F3DE9A; --patina-d:#185A51;
   --patina:#1F6F64; --patina-soft:#D5E6E1; --ochre:#9A6E1C; --ochre-soft:#F0E2C2;
   --sel:#1F6F64; --sel-ink:#FFFFFF;
-  --head:"Alegreya", Georgia, serif; --body:"Alegreya Sans", system-ui, sans-serif;
+  --head:"Hanken Grotesk", Georgia, serif; --body:"Hanken Grotesk", system-ui, sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -494,3 +494,52 @@ body.panel-closed .ptoggle{background:var(--patina);border-color:var(--patina);c
 .results button[aria-current="true"]::after{content:"▶ Most ezt nézed";grid-column:2;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--patina);text-transform:uppercase}
 .results li.fullexam>button[aria-current="true"]::after{content:none}
 @media (min-width:981px){.results li:not(.fullexam):has(>button[aria-current="true"]){position:sticky;top:0;bottom:0;z-index:2;background:#DCEBE7;box-shadow:0 -1px 0 var(--line),0 2px 8px rgba(29,39,51,.12)}}
+/* ===== 2026-12 arculat: Hanken Grotesk, frissített patinazöld árnyalatok (egységesen a papaimatek.hu-val) ===== */
+:root{
+  --bg:#F3F7F5;--paper:#FFFFFF;--ink:#14211F;--muted:#56605E;--line:#DCE3E0;--grid:transparent;--hover:#EDF4F1;--marker:#F6DDA4;
+  --patina:#1F7A6E;--patina-d:#163F3A;--patina-soft:#E3EFEB;--ochre:#8A6114;--ochre-soft:#FCEFD3;--sel:#1F7A6E;
+  --head:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --label:"Poppins","Hanken Grotesk",system-ui,sans-serif;--sans:var(--body);--hand:"Caveat",cursive;--cta:#24877A;--patina-m:#1F6F64;--ochre-c:#E0A63A;--shadow-lg:0 24px 60px rgba(20,33,31,.12);
+}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand h1,.lhead h1{letter-spacing:-.03em;font-weight:500!important}
+/* ---------- Fejléc (Figma: Header / asztali,Header / telefon) ---------- */
+header.pm-header,body>header:not(.top){position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}html body .pm-header .header-inner{position:relative;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 80px;height:86px}html body .pm-header .header-left{display:flex;align-items:center;gap:56px;position:relative;min-width:0}html body .pm-header .logo{font-family:var(--sans);font-weight:600;font-size:25px;letter-spacing:-.03em;line-height:1;color:var(--patina-d);text-decoration:none;display:flex;white-space:nowrap}html body .pm-header .logo span{background:none!important;color:var(--patina)}html body .pm-header .menu-toggle{display:none;width:44px;height:44px;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:transparent;border:0;border-radius:12px;cursor:pointer;padding:0;color:var(--ink)}html body .pm-header .menu-toggle span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}html body .pm-header .menu-toggle:hover{background:var(--hover)}html body .pm-header .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}html body .pm-header .menu-toggle.open span:nth-child(2){opacity:0}html body .pm-header .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}html body .pm-header .submenu{display:flex;align-items:center;gap:28px}html body .pm-header .submenu-title,html body .pm-header .submenu .sm-only{display:none}html body .pm-header .submenu a{text-decoration:none;color:var(--ink);font-weight:400;font-size:16.5px;white-space:nowrap;transition:color .15s}html body .pm-header .submenu a:hover,html body .pm-header .submenu a[aria-current="page"],html body .pm-header .submenu a.active{color:var(--patina)}html body .pm-header .header-right{display:flex;align-items:center;gap:22px}html body .pm-header .header-link{color:var(--patina-d);font-weight:500;font-size:16.5px;text-decoration:none;white-space:nowrap}html body .pm-header .header-link:hover{color:var(--patina)}html body .pm-header .header-cta{display:inline-flex;align-items:center;background:var(--patina);color:#fff;font-weight:500;font-size:16.5px;height:44px;padding:0 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:background .15s}html body .pm-header .header-cta:hover{background:var(--patina-d)}html body .pm-header .pm-social-ic{display:none}html body .pm-header .auth-area .pm-login,html body .pm-header .auth-area .pm-reg{font-family:var(--sans)!important;font-weight:500!important;font-size:15.5px!important;background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important;height:40px;padding:0 16px!important}html body .pm-header .auth-area .pm-login:hover{border-color:var(--patina)!important;color:var(--patina)!important}html body .pm-header .header-left .submenu a[href="/"],html body .pm-header .header-left .submenu a[href$="papaimatek.hu/"]{display:none}
+@media(max-width:1440px){html body .pm-header .header-inner{padding:0 48px}html body .pm-header .header-left{gap:40px}html body .pm-header .submenu{gap:22px}}
+@media(max-width:1359px){html body .pm-header .header-inner{padding:0 24px;height:72px}html body .pm-header .menu-toggle{display:flex;order:9}html body .pm-header .submenu{position:absolute;top:calc(100% + 10px);left:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:8px;min-width:250px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:60}html body .pm-header .submenu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}html body .pm-header .submenu-title{display:block;font-family:var(--label);font-size:13px;font-weight:300;color:var(--muted);padding:6px 12px 4px}html body .pm-header .submenu a,html body .pm-header .submenu .sm-only{display:block;padding:11px 12px;font-size:17px;border-radius:10px}html body .pm-header .submenu a:hover{background:var(--hover)}html body .pm-header .header-left .submenu a[href="/"],html body .pm-header .header-left .submenu a[href$="papaimatek.hu/"]{display:block}html body .pm-header .header-right{gap:12px}
+}
+@media(max-width:900px){html body .pm-header .header-link,html body .pm-header .header-cta{display:none}html body .pm-header .header-inner{height:64px;padding:0 20px}html body .pm-header .logo{font-size:22px}}
+
+/* Lábléc (Figma: Footer / asztali) */
+footer{margin-top:96px;padding:64px 80px 56px;color:rgba(255,255,255,.66);font-size:16px;line-height:1.6;background:#152321;text-align:left}
+footer a{color:rgba(255,255,255,.66);font-weight:400;text-decoration:none}
+footer a:hover{color:#fff}
+html body .pf-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.55fr 1.05fr .9fr .55fr;gap:40px}
+.pf-in .logo{color:#fff;font-size:28px}
+.pf-in .logo span{color:#7FCBBE}
+.pf-in p{margin:14px 0 0}
+.pf-in p+p{margin-top:10px}
+.pf-in h4{font-family:var(--sans)!important;font-weight:600;font-size:16.5px;letter-spacing:0;color:#fff;margin:0 0 14px}
+.pf-col a{display:block;line-height:1.55;padding:1px 0}
+.pf-col .pf-soc a{display:inline}
+.pf-note{max-width:1280px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;color:rgba(255,255,255,.5)}
+@media(max-width:1100px){footer{padding:56px 32px 44px}}
+@media(max-width:860px){html body .pf-in{grid-template-columns:1fr 1fr}.pf-in>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){footer{padding:44px 20px 32px}html body .pf-in{grid-template-columns:1fr;gap:28px}}
+
+.pill{font:300 14px/1.3 var(--label);letter-spacing:0;color:var(--patina-d);background:var(--patina-soft);padding:6px 14px;border-radius:999px;text-decoration:none}
+.pill::before{content:none}
+.lhead h1{display:block;background:none}
+.subjtabs a{border-radius:999px}
+.subjtabs a[aria-current="page"]{background:var(--patina-d);border-color:var(--patina-d)}
+.level{border-radius:999px;box-shadow:none}
+.level button[aria-checked="true"]{background:var(--patina-d)}
+.er-cta-in{background:var(--patina-d);border:0;border-radius:28px;padding:28px 32px;color:#fff}
+.er-cta-in b{font-weight:500;letter-spacing:-.02em}
+.er-cta-in span{color:rgba(255,255,255,.8)}
+.er-btn{border-radius:999px;font-weight:600;background:#fff;color:var(--patina-d)}
+.er-btn:hover{background:var(--patina-soft)}
+.er-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+html body .pm-header .logo,html body .pf-in .logo{gap:0!important;font-weight:600!important;font-family:var(--body)!important;flex-direction:row!important}
+@media(min-width:1360px){html body .pm-header .submenu a{padding:0!important;background:none!important}}
+html body .pf-in .logo{font-size:28px!important}
