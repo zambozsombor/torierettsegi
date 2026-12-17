@@ -749,7 +749,7 @@ body.fb-szuro-zart .timeline,body.fb-szuro-zart .band{max-height:0!important;tra
 body.panel-closed .ptoggle{background:var(--patina-d)!important;border-color:var(--patina-d)!important;color:#fff!important}
 body.panel-closed .ptoggle:hover{background:var(--patina)!important;color:#fff!important}
 /* nézegető méretező fül */
-.viewer{display:flex;flex-direction:column}
+@media (min-width:981px){.viewer{display:flex;flex-direction:column}}
 .fb-resize{flex:none;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;border-top:1px solid var(--line);background:#fff;color:var(--muted)}
 .fb-resize span{display:inline-flex;align-items:center;justify-content:center;width:44px;height:12px;border-radius:999px;background:var(--bg);transition:background .2s,color .2s}
 .fb-resize:hover span,.fb-resize:focus-visible span,body.fb-resizing .fb-resize span{background:var(--patina);color:#fff}
@@ -760,7 +760,7 @@ body.fb-resizing .pages{pointer-events:none}
 @media (max-width:980px){.fb-resize{display:none}}
 
 /* szűk nézegetőnél a fejléc ne csússzon össze: fokozatosan tömörít, végül két sorba tör */
-.viewer{container-type:inline-size;container-name:nezo}
+@media (min-width:981px){.viewer{container-type:inline-size;container-name:nezo}}
 @container nezo (max-width:1060px){.viewer .vbar .nav .lbl{display:none}.viewer .vbar .nav>#vOpen,.viewer .vbar .nav>#vDl{width:34px!important;padding:0!important}}
 @container nezo (max-width:900px){
   .viewer .vbar .ptoggle{font-size:0!important;padding:0!important;width:34px;height:34px;justify-content:center}
@@ -774,3 +774,31 @@ body.fb-resizing .pages{pointer-events:none}
 .viewer .vbar .nav>button.fe-done[hidden],.fe-done[hidden]{display:none!important}
 .fe-done i{transition:background .2s,border-color .2s}
 .fe-done.on i{font-weight:700;font-size:11.5px}
+
+/* mobil nézegető: 1. sor vissza + Feladat/Útmutató, 2. sor Késznek jelölöm és lapozás – a cím a zöld fülön */
+@media (max-width:980px){
+  .viewer .vbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:8px 10px!important;border-bottom:1px solid var(--line)}
+  .viewer .vbar::after{display:none!important;content:none!important}
+  .viewer .vbar .vtitle,.viewer .vbar .ptoggle{display:none!important}
+  .viewer .vbar .back{display:inline-flex!important;order:1;align-items:center;height:36px;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;font:600 14px/1 var(--body)!important;margin:0!important;flex:none}
+  .viewer .vbar .doc{order:2;margin:0 0 0 auto!important;padding:3px!important;border-radius:12px;flex:none}
+  .viewer .vbar .doc button{padding:7px 11px!important;font-size:13.5px!important;margin:0!important}
+  .viewer .vbar .nav{order:3;flex:1 1 100%!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-end;gap:6px!important;padding:0!important;margin:0!important;min-width:0}
+  .viewer .vbar .nav>*{flex:none}
+  .viewer .vbar .nav>button,.viewer .vbar .nav>a{height:36px!important;width:auto!important;min-width:0!important;padding:0 12px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;font-size:14px!important;white-space:nowrap;border-radius:999px!important}
+  .viewer .vbar .nav>#vPrev,.viewer .vbar .nav>#vNext{width:36px!important;padding:0!important;font-size:16px!important}
+  .viewer .vbar .nav>#vOpen,.viewer .vbar .nav>#vDl{width:36px!important;padding:0!important}
+  .viewer .vbar .nav>a#vOpen:not(:has(svg)){width:auto!important;padding:0 12px!important}
+  .viewer .vbar .nav .lbl{display:none!important}
+  .viewer .vbar .nav>button.fe-done{margin:0 auto 0 0!important;border:1.5px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font-weight:600;padding:0 12px 0 8px!important}
+  .viewer .vbar .nav>button.fe-done.on{border-color:var(--patina)!important;background:var(--patina)!important;color:#fff!important}
+  .viewer .vbar .nav .zoom{height:36px;display:inline-flex;align-items:center}
+  .viewer .vbar .nav .zoom button{height:34px!important;min-width:26px!important;padding:0 5px!important;font-size:13.5px!important;border-radius:999px!important;width:auto!important}
+}
+@media (max-width:380px){.viewer .vbar .nav>button.fe-done{font-size:0!important;width:36px!important;padding:0!important}.viewer .vbar .nav>button.fe-done i{font-size:11px}}
+@media (max-width:980px){
+  .viewer .vbar .nav:has(.zoom){justify-content:space-between}
+  .viewer .vbar .nav:has(.zoom)>button.fe-done{font-size:0!important;margin:0!important;padding:0 10px 0 7px!important}
+  .viewer .vbar .nav:has(.zoom)>button.fe-done::after{content:"Kész";font-size:14px}
+  .viewer .vbar .nav:has(.zoom)>button.fe-done:not(.on)::after{content:"Kész?"}
+}
