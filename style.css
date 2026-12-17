@@ -722,3 +722,30 @@ body.fb-szuro-zart .timeline,body.fb-szuro-zart .band{max-height:0!important;tra
 .progressline.nudge{flex-wrap:nowrap!important;max-width:460px!important}
 .progressline.nudge span{flex:1 1 auto}
 @media (max-width:1200px){.progressline.nudge span{display:none}.progressline.nudge::before{content:"Kövesd a haladásod!";font-weight:700;white-space:nowrap}}
+
+/* nézegető fejléce: egyetlen vékony sor (a cím a zöld fülön látszik) */
+@media (min-width:981px){
+  .viewer .vbar{flex-wrap:nowrap!important;align-items:center!important;padding:8px 14px!important;gap:8px!important;min-height:0}
+  .viewer .vbar::after{display:none!important;content:none!important}
+  .viewer .vbar .vtitle,.viewer .vbar .back{display:none!important}
+  .viewer .vbar .ptoggle{margin:0!important;padding:7px 13px!important;font-size:14px!important}
+  .viewer .vbar .doc{padding:3px!important;border-radius:12px}
+  .viewer .vbar .doc button{padding:6px 13px!important;font-size:14px!important;margin:0!important}
+  .viewer .vbar .nav{margin-left:auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;padding:0!important}
+  .viewer .vbar .nav>button,.viewer .vbar .nav>a{width:34px!important;height:34px!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:15px!important}
+  .viewer .vbar .nav>a{width:auto!important;padding:0 13px!important;border-radius:999px}
+  .viewer .vbar .nav .er-rate{margin:0 4px 0 0!important}
+}
+/* becsukott lista: a visszahozó gomb látszódjon (eddig fehér a fehéren) */
+body.panel-closed .ptoggle{background:var(--patina-d)!important;border-color:var(--patina-d)!important;color:#fff!important}
+body.panel-closed .ptoggle:hover{background:var(--patina)!important;color:#fff!important}
+/* nézegető méretező fül */
+.viewer{display:flex;flex-direction:column}
+.fb-resize{flex:none;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;border-top:1px solid var(--line);background:#fff;color:var(--muted)}
+.fb-resize span{display:inline-flex;align-items:center;justify-content:center;width:44px;height:12px;border-radius:999px;background:var(--bg);transition:background .2s,color .2s}
+.fb-resize:hover span,.fb-resize:focus-visible span,body.fb-resizing .fb-resize span{background:var(--patina);color:#fff}
+.fb-resize:focus-visible{outline:none}
+body.fb-resizing{cursor:ns-resize;user-select:none}
+body.fb-resizing .pages{pointer-events:none}
+@media (min-width:981px){body.fb-vh .viewer{height:var(--fbVH)!important;max-height:none!important}}
+@media (max-width:980px){.fb-resize{display:none}}

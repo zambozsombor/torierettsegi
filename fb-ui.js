@@ -91,5 +91,51 @@
     if (meta) new MutationObserver(fül).observe(meta, { childList: true, characterData: true, subtree: true });
     fül();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  /* nézegető magassága: alul húzható fül, a beállítás a fiókhoz mentve (user_metadata), kijelentkezve a böngészőben */
+  function meretezo() {
+    var viewer = document.querySelector('.viewer'); if (!viewer || viewer.querySelector('.fb-resize')) return;
+    var KEY = 'pm_fb_vh', META = 'fb_viewer_h', MIN = 420, MAX = 2600;
+    var h = document.createElement('div'); h.className = 'fb-resize'; h.setAttribute('role', 'separator');
+    h.setAttribute('aria-orientation', 'horizontal'); h.tabIndex = 0;
+    h.title = 'Húzd lefelé vagy felfelé a feladatlap méretezéséhez (dupla kattintás: alapméret)';
+    h.innerHTML = '<span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5.5 7 9.5 11 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    viewer.appendChild(h);
+    function alkalmaz(px) {
+      if (px) { px = Math.max(MIN, Math.min(MAX, Math.round(px))); document.documentElement.style.setProperty('--fbVH', px + 'px'); document.body.classList.add('fb-vh'); }
+      else { document.documentElement.style.removeProperty('--fbVH'); document.body.classList.remove('fb-vh'); }
+    }
+    function ment(px) {
+      try { px ? localStorage.setItem(KEY, String(px)) : localStorage.removeItem(KEY); } catch (e) {}
+      var PM = window.PM; if (!PM || !PM.sb) return;
+      PM.sb.auth.getUser().then(function (r) {
+        if (!r || !r.data || !r.data.user) return;
+        var d = {}; d[META] = px || null; return PM.sb.auth.updateUser({ data: d });
+      }).catch(function () {});
+    }
+    var helyi = null; try { helyi = parseInt(localStorage.getItem(KEY), 10) || null; } catch (e) {}
+    alkalmaz(helyi);
+    if (window.PM && window.PM.onChange) window.PM.onChange(function (u) {
+      var v = u && u.user_metadata && u.user_metadata[META];
+      if (v) { alkalmaz(+v); try { localStorage.setItem(KEY, String(v)); } catch (e) {} }
+    });
+    var y0 = 0, h0 = 0, megy = false;
+    h.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return; e.preventDefault(); megy = true; y0 = e.clientY; h0 = viewer.getBoundingClientRect().height;
+      h.setPointerCapture(e.pointerId); document.body.classList.add('fb-resizing');
+    });
+    h.addEventListener('pointermove', function (e) {
+      if (!megy) return; alkalmaz(h0 + e.clientY - y0);
+      var b = h.getBoundingClientRect().bottom; if (b > window.innerHeight - 8) window.scrollBy(0, b - window.innerHeight + 8);
+    });
+    function vege() { if (!megy) return; megy = false; document.body.classList.remove('fb-resizing'); ment(Math.round(viewer.getBoundingClientRect().height)); }
+    h.addEventListener('pointerup', vege); h.addEventListener('pointercancel', vege);
+    h.addEventListener('dblclick', function () { alkalmaz(null); ment(null); });
+    h.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault();
+      var px = viewer.getBoundingClientRect().height + (e.key === 'ArrowDown' ? 60 : -60); alkalmaz(px); ment(Math.round(viewer.getBoundingClientRect().height));
+    });
+  }
+  function minden() { init(); meretezo(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', minden); else minden();
 })();
