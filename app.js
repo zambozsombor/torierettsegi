@@ -71,7 +71,7 @@
 
   const vizsgaById = new Map(D.vizsgak.map((v) => [v.id, v]));
   const chipByKod = new Map(C.chips.map((t) => [t.kod, t]));
-  const HO_SORREND = { 'február': 1, 'május': 2, 'május (idegen nyelvű vizsga, magyar feladatlap)': 2.5, 'október': 3, 'május 30.': 2.2, 'november': 3.5 };
+  const HO_SORREND = { 'február': 1, 'május': 2, 'május (idegen nyelvű vizsga, magyar feladatlap)': 2.5, 'október': 3, 'május 28.': 2.1, 'május 29.': 2.15, 'május 30.': 2.2, 'november': 3.5 };
 
   D.feladatok.forEach((f) => {
     const v = vizsgaById.get(f.v);
@@ -255,6 +255,7 @@
     on('#fIg', 'onchange', (e) => { st.ig = +e.target.value; if (st.tol > st.ig) { st.tol = st.ig; setVal('#fTol', st.tol); } render(); });
     let tmr; on('#fSzoveg', 'oninput', (e) => { clearTimeout(tmr); tmr = setTimeout(() => { st.szoveg = e.target.value; render(); }, 150); });
     on('#reset', 'onclick', () => {
+      if (st.mod === 'vizsga') { st.vEv = null; st.vIdo = null; syncVizsgaSelects(); render(); return; }
       st.temak.clear(); st.tipus = ''; st.resz = ''; st.alt = ''; st.ftip = ''; st.szoveg = ''; st.tol = evek[0]; st.ig = evek[evek.length - 1];
       initControls(); render();
     });
@@ -264,6 +265,7 @@
         st.szint = b.dataset.szint;
         if (st.aktiv && st.aktiv._v.szint !== st.szint) {
           st.aktiv = null; shown.url = null; shown.token++;
+          if (H.box) { H.au.pause(); H.box.hidden = true; H.f = null; }
           $('#vCim').textContent = 'Válassz egy feladatot'; $('#vMeta').textContent = '';
           pagesEl.innerHTML = '<div class="empty"><p>Válassz egy feladatot a listából.</p></div>';
         }
@@ -386,6 +388,7 @@
 
   async function buildDoc(url) {
     const token = ++shown.token;
+    shown.url = null; // a régi lapok lekerülnek a képernyőről: visszalépéskor újra kell építeni
     pagesEl.innerHTML = '<div class="loading">Feladat betöltése…</div>';
     progressCb = (p) => { const el = pagesEl.querySelector('.loading'); if (el && p.loaded) el.textContent = `Feladat betöltése… ${Math.round(p.loaded / 1024)} KB`; };
     const pdf = await getDoc(url);
@@ -422,8 +425,11 @@
     h.appendChild(c);
     await page.render({ canvasContext: c.getContext('2d'), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null }).promise;
   }
+  // gyors egymás utáni lapozásnál, fülváltásnál mindig a legutóbbi kérés nyer (showSeq)
+  let showSeq = 0;
   async function show(keep) {
     const f = st.aktiv; if (!f) return;
+    const seq = ++showSeq, elavult = () => seq !== showSeq || st.aktiv !== f;
     const v = f._v;
     const slice = st.doc === 'fl' && f.fs && !f._full;
     const url = slice ? f.fs[0] : v[st.doc] + (f._full && st.doc === 'fl' ? '?v=2' : '');
@@ -431,13 +437,14 @@
     const pos = slice ? [f.fs[1], f.fs[2]] : (f[st.doc] || [1, 0]);
     const width = lapSzel();
     if (shown.url !== url || Math.abs(shown.width - width) > 2) {
-      const ok = await buildDoc(url).catch((e) => { pagesEl.innerHTML = '<div class="empty"><p>A feladat nem tölthető be. Ha közben frissült az oldal, töltsd újra.</p><p><button type="button" class="linkbtn" onclick="location.reload()">Oldal újratöltése</button></p></div>'; console.error(e); return false; });
-      if (!ok) return;
+      const ok = await buildDoc(url).catch((e) => { if (elavult()) return false; pagesEl.innerHTML = '<div class="empty"><p>A feladat nem tölthető be. Ha közben frissült az oldal, töltsd újra.</p><p><button type="button" class="linkbtn" onclick="location.reload()">Oldal újratöltése</button></p></div>'; console.error(e); return false; });
+      if (!ok || elavult()) return;
     }
     const h = shown.holders[pos[0] - 1];
     if (!h) return;
     // a cél és a következő oldal azonnal
     await renderPage(shown.pdf, h, shown.scale, shown.token);
+    if (elavult()) return;
     if (shown.holders[pos[0]]) renderPage(shown.pdf, shown.holders[pos[0]], shown.scale, shown.token);
     // keep: a lista ki-/becsukásakor ugyanott marad a nézet (új méretarányban)
     pagesEl.scrollTop = keep != null ? keep * shown.scale : h.offsetTop + pos[1] * shown.scale - 10;
@@ -583,7 +590,7 @@
     if (e.key === 'ArrowRight' && e.altKey) step(1);
     if (e.key === 'ArrowLeft' && e.altKey) step(-1);
   });
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (st.aktiv && Math.abs(shown.width - lapSzel()) > 2) show(pagesEl.scrollTop / shown.scale); }, 250); });
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (st.aktiv && pagesEl.clientWidth && Math.abs(shown.width - lapSzel()) > 2) show(pagesEl.scrollTop / shown.scale); }, 250); });
 
 
   /* ---------- haladás (papaimatek.hu fiók: auth.js / Supabase) ---------- */

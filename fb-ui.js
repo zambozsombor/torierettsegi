@@ -35,16 +35,16 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('fb-anim'); }); });
 
     /* összefoglaló a becsukott gombon: aktív szűrők */
-    var alap = new WeakMap();
-    function alapRogzit() { box.querySelectorAll('select').forEach(function (s) { if (!alap.has(s) && s.options.length) alap.set(s, s.value); }); }
     function osszegez() {
-      alapRogzit();
       var parts = [];
+      box.querySelectorAll('#activeTema .chip').forEach(function (c) { if (!c.closest('[hidden]')) parts.push(c.textContent.trim()); });
+      var tol = $('#fTol', box), ig = $('#fIg', box);
       box.querySelectorAll('select').forEach(function (s) {
-        if (s.closest('[hidden]') || s.selectedIndex < 0 || s.value === alap.get(s)) return;
+        if (s === tol || s === ig || s.closest('[hidden]') || s.selectedIndex < 0) return;
         var t = (s.options[s.selectedIndex] || {}).text || '';
-        if (t && !/^(mind|összes|minden|válassz)/i.test(t)) parts.push(t);
+        if (t && !/^(mind|összes|minden|válassz|teljes feladatsor)/i.test(t)) parts.push(t);
       });
+      if (tol && ig && !tol.closest('[hidden]') && (tol.selectedIndex > 0 || (ig.selectedIndex >= 0 && ig.selectedIndex < ig.options.length - 1))) parts.push(tol.value === ig.value ? tol.value : tol.value + '–' + ig.value);
       box.querySelectorAll('input[type=search],input[type=text]').forEach(function (i) { if (i.value.trim() && !i.closest('[hidden]')) parts.push('„' + i.value.trim() + '”'); });
       var cnt = $('#count'); var c = cnt ? cnt.textContent.trim() : '';
       $('.fb-fs', tog).textContent = (parts.length ? parts.slice(0, 3).join(' · ') : 'nincs szűrő') + (c ? ' – ' + c : '');

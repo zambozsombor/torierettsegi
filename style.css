@@ -821,3 +821,31 @@ html:not(.fb-ui) .work>.panel>:has(~ .resulthead),html:not(.fb-ui) .timeline,htm
   html body .timeline .lane-name,html body .timeline .tl-axis span:first-child{position:sticky;left:0;z-index:3;background:var(--bg)!important;padding-left:16px;box-shadow:8px 0 10px -6px rgba(20,33,31,.12)}
   html body .band{margin-left:0!important;margin-right:0!important;padding-left:16px!important;padding-right:16px!important;scroll-padding-left:16px}
 }
+
+/* ===== A tartalom sosem lehet szélesebb a képernyőnél (2026-12-24) =====
+   Az „1fr” oszlop a leghosszabb, nem törhető szöveghez (szűrő-összefoglaló, legördülő) nyúlt, ezért csúszott ki mobilon a lista. */
+html body .work{grid-template-columns:minmax(330px,420px) minmax(0,1fr)}
+html body.panel-closed .work{grid-template-columns:minmax(0,1fr)}
+@media (max-width:980px){html body .work,html body.panel-closed .work{grid-template-columns:minmax(0,1fr)}}
+.panel,.viewer,.fb-fbox,.fb-fin,.filters label{min-width:0}
+.fb-fbox{grid-template-columns:minmax(0,1fr)}
+.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.filters select,.filters input{min-width:0;max-width:100%;text-overflow:ellipsis}
+/* feladatlista: hosszú szó, hosszú cím se tolja szét a sort */
+.results button{grid-template-columns:auto minmax(0,1fr)}
+.r-cim,.r-meta,.r-sub,.fe-t,.fe-s,.groupname{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.r-meta .tag{max-width:100%}
+/* hanganyag-sáv: szűk nézegetőben is törjön új sorba */
+.vhang{flex-wrap:wrap}
+.vh-msg{flex:0 1 auto;min-width:0}
+/* keskeny telefon (≤380 px): a nagyítós gombsor is férjen ki */
+@media (max-width:380px){
+  .viewer .vbar .nav:has(.zoom){gap:4px!important}
+  .viewer .vbar .nav:has(.zoom)>button.fe-done{padding:0!important;width:36px!important}
+  .viewer .vbar .nav:has(.zoom)>button.fe-done::after{content:none!important}
+}
+@media (max-width:340px){.viewer .vbar .nav .zoom #zLab{display:none}}
+/* sorok és a teljes feladatsor kártyája: rendezett igazítás */
+.results .r-cim:last-child{grid-row:span 2}
+.results li.fullexam>.fe-open{align-items:flex-start;text-align:left}
+.results li.fullexam>button.fe-done{border-radius:999px!important}
