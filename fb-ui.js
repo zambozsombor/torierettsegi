@@ -139,6 +139,27 @@
       var px = viewer.getBoundingClientRect().height + (e.key === 'ArrowDown' ? 60 : -60); alkalmaz(px); ment(Math.round(viewer.getBoundingClientRect().height));
     });
   }
-  function minden() { init(); meretezo(); }
+  /* „Csak a feladat”: a PDF kitölti a képernyőt; ahol a böngésző engedi, teljes képernyőn (Esc vagy Kilépés: vissza) */
+  function teljesKepernyo() {
+    var bar = document.querySelector('.viewer .vbar'), cim = document.querySelector('#vCim'); if (!bar || !cim || document.getElementById('vFull')) return;
+    var b = document.createElement('button'), D = document, E = D.documentElement; b.type = 'button'; b.id = 'vFull';
+    var ut = function (d) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="be">' + ut('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5') + '</g><g class="ki">' + ut('M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5') + '</g></svg><span class="ki">Kilépés</span>';
+    bar.appendChild(b);
+    function felirat(be) { b.title = be ? 'Vissza a feladatbankhoz (Esc)' : 'Csak a feladat látszódjon, teljes képernyőn'; b.setAttribute('aria-label', b.title); }
+    function valt(be) {
+      if (D.body.classList.contains('fb-full') === be) return;
+      D.body.classList.toggle('fb-full', be); felirat(be);
+      if (be) { if (E.requestFullscreen) try { var p = E.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      else if (D.fullscreenElement && D.exitFullscreen) D.exitFullscreen().catch(function () {});
+      window.dispatchEvent(new Event('resize')); // a nézegető az új szélességhez igazítja a lapot
+    }
+    function lathato() { b.hidden = !cim.textContent.trim() || /^Válassz/.test(cim.textContent.trim()); if (b.hidden) valt(false); }
+    felirat(false); lathato(); new MutationObserver(lathato).observe(cim, { childList: true, characterData: true, subtree: true });
+    b.addEventListener('click', function () { valt(!D.body.classList.contains('fb-full')); });
+    D.addEventListener('fullscreenchange', function () { if (!D.fullscreenElement) valt(false); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape') valt(false); });
+  }
+  function minden() { init(); meretezo(); teljesKepernyo(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', minden); else minden();
 })();

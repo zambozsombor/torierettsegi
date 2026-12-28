@@ -384,6 +384,9 @@
   let shown = { url: null, width: 0, holders: [], scale: 1, token: 0, obs: null };
   const pagesEl = $('#pages');
   // a lap szélessége: nyitott listánál legfeljebb 980 px, becsukott listánál legfeljebb 1400 px
+  // görgetési hely laponként: [lap, távolság a lap tetejétől], így átméretezéskor a lapok közti rések nem tolják el
+  const helyzet = () => { const t = pagesEl.scrollTop, H = shown.holders; let i = 0; while (H[i + 1] && H[i + 1].offsetTop <= t + 10) i++; return H[i] ? [i, (t - H[i].offsetTop) / shown.scale] : null; };
+  const helyre = (k) => { const h = shown.holders[k[0]]; return h ? h.offsetTop + k[1] * shown.scale : 0; };
   const lapSzel = () => Math.min(pagesEl.clientWidth - 24, document.body.classList.contains('panel-closed') ? 1400 : 980);
 
   async function buildDoc(url) {
@@ -447,7 +450,7 @@
     if (elavult()) return;
     if (shown.holders[pos[0]]) renderPage(shown.pdf, shown.holders[pos[0]], shown.scale, shown.token);
     // keep: a lista ki-/becsukásakor ugyanott marad a nézet (új méretarányban)
-    pagesEl.scrollTop = keep != null ? keep * shown.scale : h.offsetTop + pos[1] * shown.scale - 10;
+    pagesEl.scrollTop = keep != null ? helyre(keep) : h.offsetTop + pos[1] * shown.scale - 10;
     if (!shown.observing) { shown.observing = true; requestAnimationFrame(() => shown.holders.forEach((x) => shown.obs.observe(x))); }
     $('#vOpen').href = slice ? f.fs[0] : `${v[st.doc]}#page=${(f[st.doc] || [1])[0]}`;
     // előtöltés a háttérben: a másik fül (útmutató / feladat), valamint a lista előző és következő feladata
@@ -580,7 +583,7 @@
     let zart = false; try { zart = localStorage.getItem('pm_panel_zart') === '1'; } catch (e) {}
     set(zart, false);
     btn.onclick = () => {
-      const keep = st.aktiv && shown.scale ? pagesEl.scrollTop / shown.scale : null;
+      const keep = st.aktiv && shown.scale ? helyzet() : null;
       set(!document.body.classList.contains('panel-closed'), true);
       if (st.aktiv) requestAnimationFrame(() => show(keep));
     };
@@ -590,7 +593,7 @@
     if (e.key === 'ArrowRight' && e.altKey) step(1);
     if (e.key === 'ArrowLeft' && e.altKey) step(-1);
   });
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (st.aktiv && pagesEl.clientWidth && Math.abs(shown.width - lapSzel()) > 2) show(pagesEl.scrollTop / shown.scale); }, 250); });
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (st.aktiv && pagesEl.clientWidth && Math.abs(shown.width - lapSzel()) > 2) show(helyzet()); }, 250); });
 
 
   /* ---------- haladás (papaimatek.hu fiók: auth.js / Supabase) ---------- */
